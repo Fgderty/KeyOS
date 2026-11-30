@@ -22,20 +22,22 @@ A custom 32-bit x86 operating system built from scratch with zero dependencies. 
 1. Ensure you have nasm, gcc, ld, and qemu-system-x86_64 installed.
 2. Clone the repository: 
 
-bash
+```bash
 
 git clone https://github.com/Fgderty/KeyOS.git
 cd KeyOS
+```
 
 Используйте код с осторожностью.
 
 Скопировать код в буфер обмена.
 3. Make the build script executable and run it: 
 
-bash
+```bash
 
 chmod +x build.sh
 ./build.sh
+```
 
 Используйте код с осторожностью.
 
