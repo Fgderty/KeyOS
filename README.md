@@ -1,8 +1,8 @@
-## KeyOS
+# KeyOS
 
 A custom 32-bit x86 operating system built from scratch with zero dependencies. The goal of this project is to gain a deep understanding of low-level computer architecture, interrupt handling, memory management, and kernel development without relying on existing frameworks. 
 
-#### 🚀 Current Status
+## 🚀 Current Status
 
 * [x] 16-bit Real Mode bootloader (MBR, 512 bytes)
 * [x] Transition to 32-bit Protected Mode (GDT, A20 line)
@@ -12,12 +12,12 @@ A custom 32-bit x86 operating system built from scratch with zero dependencies. 
 * [x] Programmable Interrupt Controller (Intel 8259A PIC remap to 0x20–0x2F)
 * [x] PS/2 keyboard driver (IRQ 1, port 0x60) with Shift, Enter, and Backspace support
 
-#### 🛠️ Tech Stack & Tools
+## 🛠️ Tech Stack & Tools
 
 * **Languages:** C (-ffreestanding), x86 Assembly (NASM)
 * **Tools:** GCC, GNU ld, QEMU, Bash
 
-#### ⚙️ How to Build and Run
+## ⚙️ How to Build and Run
 
 1. Ensure you have nasm, gcc, ld, and qemu-system-x86_64 installed.
 2. Clone the repository: 
@@ -43,7 +43,7 @@ chmod +x build.sh
 
 Скопировать код в буфер обмена.
 
-#### 🗺️ Roadmap
+## 🗺️ Roadmap
 
 * [x] Transition kernel development to Freestanding C
 * [x] Implement 256-vector Interrupt Descriptor Table (IDT)
