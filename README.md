@@ -1,22 +1,53 @@
-# KeyOS
+#### KeyOS
 
-A custom x86 operating system built from scratch. The goal of this project is to gain a deep understanding of low-level computer architecture, memory management, and system programming without relying on existing frameworks.
+A custom 32-bit x86 operating system built from scratch with zero dependencies. The goal of this project is to gain a deep understanding of low-level computer architecture, interrupt handling, memory management, and kernel development without relying on existing frameworks. 
 
-## 🚀 Current Status
-* [x] 16-bit Real Mode bootloader (MBR)
+#### 🚀 Current Status
+
+* [x] 16-bit Real Mode bootloader (MBR, 512 bytes)
 * [x] Transition to 32-bit Protected Mode (GDT, A20 line)
-* [x] VGA text mode driver in Freestanding C (direct memory access at `0xB8000`)
-* [x] Modular build system (ASM + C)
-* [x] Interrupt Descriptor Table (IDT)
+* [x] Modular architecture (boot/, kernel/, drivers/) and universal build pipeline (build.sh)
+* [x] VGA text mode driver in Freestanding C (direct memory access at 0xB8000, hardware cursor)
+* [x] Interrupt Descriptor Table (IDT) with CPU exception handling (0–31)
+* [x] Programmable Interrupt Controller (Intel 8259A PIC remap to 0x20–0x2F)
+* [x] PS/2 keyboard driver (IRQ 1, port 0x60) with Shift, Enter, and Backspace support
 
-## 🛠️ Tech Stack
-* **Languages:** C (Freestanding), x86 Assembly (NASM)
-* **Tools:** GCC, GNU ld, QEMU, GDB, Bash
+#### 🛠️ Tech Stack & Tools
 
-## ⚙️ How to Build and Run
-1. Ensure you have `nasm`, `gcc`, `ld`, and `qemu-system-x86_64` installed.
-2. Clone the repository.
-3. Make the build script executable:
-   ```bash
-   chmod +x build.sh
-   ./build.sh
+* **Languages:** C (-ffreestanding), x86 Assembly (NASM)
+* **Tools:** GCC, GNU ld, QEMU, Bash
+
+#### ⚙️ How to Build and Run
+
+1. Ensure you have nasm, gcc, ld, and qemu-system-x86_64 installed.
+2. Clone the repository: 
+
+bash
+
+git clone https://github.com/Fgderty/KeyOS.git
+cd KeyOS
+
+Используйте код с осторожностью.
+
+Скопировать код в буфер обмена.
+3. Make the build script executable and run it: 
+
+bash
+
+chmod +x build.sh
+./build.sh
+
+Используйте код с осторожностью.
+
+Скопировать код в буфер обмена.
+
+#### 🗺️ Roadmap
+
+* [x] Transition kernel development to Freestanding C
+* [x] Implement 256-vector Interrupt Descriptor Table (IDT)
+* [x] Remap PIC and implement PS/2 keyboard driver
+* [ ] Programmable Interval Timer (PIT, IRQ 0)
+* [ ] Static character & string parsing library
+* [ ] Basic interactive shell
+* [ ] Memory management (Paging & W^X protection)
+* [ ] Simple filesystem
