@@ -1,4 +1,4 @@
-#### KeyOS
+### KeyOS
 
 A custom 32-bit x86 operating system built from scratch with zero dependencies. The goal of this project is to gain a deep understanding of low-level computer architecture, interrupt handling, memory management, and kernel development without relying on existing frameworks. 
 
