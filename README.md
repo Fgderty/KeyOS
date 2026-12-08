@@ -14,6 +14,13 @@ A custom 32-bit x86 operating system built from scratch with zero dependencies. 
 * [x] Programmable Interval Timer (PIT, IRQ 0) Configured at 100Hz, generates system ticks
 * [x] Assembly Utilities — Custom `itoa` (integer to ASCII) implementation in NASM
 
+## 🏗 Architecture Overview
+
+- **Bootloader:** 16-bit MBR that loads the kernel from disk, enables the A20 line, sets up a flat GDT, and jumps to Protected Mode.
+- **Kernel:** Written in Freestanding C (`-ffreestanding`, no libc) and linked via a custom `linker.ld`.
+- **Interrupts:** Full IDT implementation. Handles hardware IRQs (Timer, Keyboard) alongside CPU exceptions.
+- **Drivers:** Direct interaction with hardware via I/O ports (using custom `outb`/`inb` assembly wrappers).
+
 ## 🛠️ Tech Stack & Tools
 
 * **Languages:** C (-ffreestanding), x86 Assembly (NASM)
