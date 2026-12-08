@@ -11,6 +11,8 @@ A custom 32-bit x86 operating system built from scratch with zero dependencies. 
 * [x] Interrupt Descriptor Table (IDT) with CPU exception handling (0–31)
 * [x] Programmable Interrupt Controller (Intel 8259A PIC remap to 0x20–0x2F)
 * [x] PS/2 keyboard driver (IRQ 1, port 0x60) with Shift, Enter, and Backspace support
+* [x] Programmable Interval Timer (PIT, IRQ 0) Configured at 100Hz, generates system ticks
+* [x] Assembly Utilities — Custom `itoa` (integer to ASCII) implementation in NASM
 
 ## 🛠️ Tech Stack & Tools
 
