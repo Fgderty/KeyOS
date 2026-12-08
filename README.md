@@ -48,8 +48,8 @@ chmod +x build.sh
 * [x] Transition kernel development to Freestanding C
 * [x] Implement 256-vector Interrupt Descriptor Table (IDT)
 * [x] Remap PIC and implement PS/2 keyboard driver
-* [ ] Programmable Interval Timer (PIT, IRQ 0)
-* [ ] Static character & string parsing library
+* [x] Programmable Interval Timer (PIT, IRQ 0)
+* [x] Static character & string parsing library
 * [ ] Basic interactive shell
 * [ ] Memory management (Paging & W^X protection)
 * [ ] Simple filesystem
