@@ -30,9 +30,6 @@ git clone https://github.com/Fgderty/KeyOS.git
 cd KeyOS
 ```
 
-Используйте код с осторожностью.
-
-Скопировать код в буфер обмена.
 3. Make the build script executable and run it: 
 
 ```bash
@@ -40,10 +37,6 @@ cd KeyOS
 chmod +x build.sh
 ./build.sh
 ```
-
-Используйте код с осторожностью.
-
-Скопировать код в буфер обмена.
 
 ## 🗺️ Roadmap
 
