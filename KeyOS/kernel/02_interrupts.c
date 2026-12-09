@@ -2,6 +2,8 @@
 #include "idt.h"
 #include "../drivers/keyboard.h"
 #include "../drivers/io.h"
+#include "../drivers/pit.h"
+#include "../drivers/mouse.h"
 
 struct registers{
 	uint32_t ds;
@@ -14,7 +16,10 @@ void isr_handler(struct registers *regs){
 	uint32_t int_no = regs -> int_no;
 
 	if(int_no >= 32 && int_no <= 47){
+		if(int_no == 32) pit_handler();
 		if(int_no == 33) keyboard_handler();
+
+		if(int_no == 44) mouse_handler();
 
 		if(int_no >= 40){
 			geass_outb(0xA0, 0x20);

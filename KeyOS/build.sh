@@ -66,7 +66,9 @@ KERNEL_OBJS=$(find build/kernel -name "*.o" | sort)
 
 DRIVERS_OBJS=$(find build/drivers -name "*.o" | sort)
 
-ld -m elf_i386 -T linker.ld --oformat binary -o build/kernel.bin $KERNEL_OBJS $DRIVERS_OBJS
+LIB_OBJS=$(find build/lib -name "*.o" | sort)
+
+ld -m elf_i386 -T linker.ld --oformat binary -o build/kernel.bin $KERNEL_OBJS $DRIVERS_OBJS $LIB_OBJS
 
 echo "[OK] Kernel linked. Size: $(stat -c%s build/kernel.bin) bytes."
 

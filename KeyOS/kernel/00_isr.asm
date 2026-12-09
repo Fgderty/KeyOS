@@ -58,6 +58,7 @@ isr_common_stub:
 	mov fs, ax
 	mov gs, ax
 
+	cld
 	push esp
 	call isr_handler
 
@@ -82,7 +83,7 @@ global isr%1
 isr%1:
 	cli
 	push byte 0
-	push byte %1
+	push dword %1
 	jmp isr_common_stub
 %endmacro
 
@@ -90,7 +91,7 @@ isr%1:
 global isr%1
 isr%1:
 	cli
-	push byte %1
+	push dword %1
 	jmp isr_common_stub
 %endmacro
 
