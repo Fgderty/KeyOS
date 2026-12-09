@@ -2,7 +2,7 @@
 
 global rasengan_atoi
 
-global .text
+section .text
 
 rasengan_atoi:
     push ebp
@@ -35,8 +35,8 @@ rasengan_atoi:
 	jmp .loop_atoi
 
 .done:
-	pop edi
-	pop esi
 	pop ebx
+	pop esi
+	pop edi
 	pop ebp
 	ret
