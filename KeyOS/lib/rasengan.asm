@@ -24,9 +24,6 @@ rasengan_atoi:
 	cmp ecx, 0x39
 	jg .done
 
-	test ecx, ecx
-	jz .done
-
 	sub ecx, 0x30
 	imul eax, ebx
 	add eax, ecx
