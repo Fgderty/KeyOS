@@ -1,10 +1,11 @@
 #include <stdint.h>
 #include "02_interrupts.h"
-#include "../drivers/keyboard.h"
-#include "../drivers/io.h"
-#include "../drivers/pit.h"
-#include "../drivers/mouse.h"
-#include "../drivers/vga.h"
+#include "../drivers/input/keyboard.h"
+#include "../arch/x86/io.h"
+#include "../arch/x86/pic.h"
+#include "../arch/x86/pit.h"
+#include "../drivers/input/mouse.h"
+#include "../drivers/video/vga.h"
 
 static void (*const isr_int_no[16])() = {
 	[0] = pit_handler, [1] = keyboard_handler, [12] = mouse_handler
@@ -12,8 +13,8 @@ static void (*const isr_int_no[16])() = {
 
 
 static const char * const exceptions_msg[EXCEPTIONS_COUNT] = {
-	" - Devide Error", " - Debug Exception", " - NMI Interrupts", " - Breakpoint", " - Overflow", " - Bound Range Exceeded", " - Invalid Opcode", " - Device Not Available",
-	" - Double Fault", " - Coprocessor Segment Overrrun", " - Invalid TSS", " - Segment Not Present", " - Stack-Segment Fault", " - General Protection", " - Page Fault",
+	" - Divide Error", " - Debug Exception", " - NMI Interrupts", " - Breakpoint", " - Overflow", " - Bound Range Exceeded", " - Invalid Opcode", " - Device Not Available",
+	" - Double Fault", " - Coprocessor Segment Overrun", " - Invalid TSS", " - Segment Not Present", " - Stack-Segment Fault", " - General Protection", " - Page Fault",
 	" - Reserved", " - x87 FPU Floating-Point Error", " - Alignment Check", " - Machine Check", " - SIMD Floating-Point Exception", " - Virtualization Exception", " - Control Protection Exception",
 	" - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved",
 };
@@ -21,19 +22,19 @@ static const char * const exceptions_msg[EXCEPTIONS_COUNT] = {
 void isr_handler(struct registers *regs){
 	uint32_t int_no = regs -> int_no;
 
-	if(int_no >= IRQ_BASE && int_no <= IRQ_END){
+	if(int_no < 32) isr_handle_exception(int_no);
+
+	if(int_no >= 32 && int_no <= 47){
 		uint32_t irq = int_no - IRQ_BASE;
 		if(isr_int_no[irq] != 0) isr_int_no[irq]();
 		
 		if(int_no >= 40){
-			geass_outb(0xA0, 0x20);
+			geass_outb(PIC_SLAVE_COMMAND, EOI);
 		}
 
-		geass_outb(0x20, 0x20);
+		geass_outb(PIC_MASTER_COMMAND, EOI);
 		return;
 	}
-
-	if(int_no < 32) isr_handle_exception(int_no);
 }
 
 void isr_handle_exception(uint32_t int_no){

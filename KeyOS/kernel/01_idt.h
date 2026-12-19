@@ -3,6 +3,9 @@
 
 #include <stdint.h>
 
+#define KERNEL_CS				0x08
+#define IDT_FLAG_INT_GATE		0x8E
+
 struct idt_entry{
 	uint16_t base_low;
 	uint16_t selector;

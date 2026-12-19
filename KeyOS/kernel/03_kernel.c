@@ -1,14 +1,11 @@
 #include <stdint.h>
 #include "01_idt.h"
-#include "../drivers/keyboard.h"
-#include "../drivers/pit.h"
-#include "../drivers/vga.h"
-#include "../drivers/mouse.h"
-#include "../lib/libkey.h"
-
-extern void idt_init(void);
-extern void bankai_itoa(uint32_t val, char *buf);
-extern uint32_t rasengan_atoi(const char* str);
+#include "../drivers/input/keyboard.h"
+#include "../arch/x86/pit.h"
+#include "../drivers/video/vga.h"
+#include "../drivers/input/mouse.h"
+#include "../lib/lib.h"
+#include "../user/shell/shell.h"
 
 void kernel_main(void) {
     vga_clear(default_attr);
@@ -26,11 +23,12 @@ void kernel_main(void) {
     keyboard_init();
     init_pit();
     init_mouse();
+    //init_shell();
 
 
 
 
-
+    
 	//asm volatile ("int $0x03");
 
 

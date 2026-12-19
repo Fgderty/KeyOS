@@ -8,6 +8,7 @@
 #define IRQ_BASE            32
 #define IRQ_MIDDLE          40
 #define IRQ_END             47
+#define EOI					0x20			
 
 #define IRQ0_PIT            32
 #define IRQ1_KEYBOARD       33
