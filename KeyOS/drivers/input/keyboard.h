@@ -11,6 +11,16 @@
 #define END         0x4F
 #define DELETE      0x53
 
+#define KBD_CMD_PORT    0x64
+#define KBD_CMD_RESET   0xFE
+
+struct input_ops{
+    void (*on_char)(uint8_t c);
+    void (*on_enter)(void);
+    uint8_t (*on_backspace)(void);
+    uint8_t (*on_extended)(uint8_t scancode);
+} __attribute__ ((aligned(32)));
+
 void keyboard_init(void);
 void keyboard_handler(void);
 

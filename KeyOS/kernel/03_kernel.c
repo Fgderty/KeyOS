@@ -5,7 +5,6 @@
 #include "../drivers/video/vga.h"
 #include "../drivers/input/mouse.h"
 #include "../lib/lib.h"
-#include "../user/shell/shell.h"
 
 void kernel_main(void) {
     vga_clear(default_attr);

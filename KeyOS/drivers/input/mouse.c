@@ -1,7 +1,7 @@
 #include "mouse.h"
-#include "../arch/x86/io.h"
-#include "../drivers/video/vga.h"
-#include "../arch/x86/pic.h"
+#include "../../arch/x86/io.h"
+#include "../../drivers/video/vga.h"
+#include "../../arch/x86/pic.h"
 
 #include <stdint.h>
 

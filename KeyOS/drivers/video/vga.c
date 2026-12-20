@@ -53,6 +53,11 @@ void update_cursor(uint16_t pos){
 
     geass_outb(VGA_CTRL_PORT, VGA_CURSOR_HIGH);
     geass_outb(VGA_DATA_PORT, (uint8_t)((pos >> 8) & 0xFF));
+
+    volatile uint16_t *vga = (volatile uint16_t *)VGA_MEMORY;
+    if((vga[pos] >> 8) == 0){
+        vga[pos] = ((uint16_t)default_attr << 8) | VGA_SPACE;
+    }
 }
 
 void vga_scroll(void){

@@ -71,7 +71,7 @@ void keyboard_handler(void){
 
     }
 
-    if(((scancode & 0x80) != 0) || (scancode >= 128)) return;
+    if(scancode >= 128) return;
 
     const char *table = shift_pressed ? scancode_shift : scancode_normal;
 
@@ -79,17 +79,12 @@ void keyboard_handler(void){
 
     if(c == '\n'){
         handle_enter();
-        if(shell_active) {
-            init_shell();
-            cursor_pos = (cursor_pos / 80) * 80 + 10;
-            update_cursor(cursor_pos);
-        }
+        shell_on_enter();
         return;
     }
 
     if(c == '\b'){
-        if(shell_active & (cursor_pos <= (cursor_pos / 80) * 80 + 10)) return;
-        handle_backspace();
+        if(shell_on_backspace()) handle_backspace();
         return;
     }
 
@@ -97,7 +92,7 @@ void keyboard_handler(void){
 
     handle_char(c);
 
-    shell_disp(c);
+    shell_on_char(c);
 }
 
 static void handle_extended_key(uint8_t scancode){

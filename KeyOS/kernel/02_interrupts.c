@@ -6,6 +6,7 @@
 #include "../arch/x86/pit.h"
 #include "../drivers/input/mouse.h"
 #include "../drivers/video/vga.h"
+#include "../user/shell/shell.h"
 
 static void (*const isr_int_no[16])() = {
 	[0] = pit_handler, [1] = keyboard_handler, [12] = mouse_handler
@@ -55,5 +56,10 @@ void isr_handle_exception(uint32_t int_no){
 		}
 	vga_print_at(exceptions_msg[int_no], 0, 7, 0x4F);
 
-    while(1){ asm volatile ("cli; hlt"); }
+	cursor_pos = 80 * 24;
+	panic_mode = 1;
+	init_shell();
+	asm volatile ("sti");
+
+    while(1){ asm volatile ("hlt"); }
 }
