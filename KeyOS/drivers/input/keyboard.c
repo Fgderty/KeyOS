@@ -32,7 +32,7 @@ static const char scancode_extended[128] = {
 static uint8_t shift_pressed = 0;
 
 void keyboard_init(void){
-    uint8_t mask = sharingan_inb(0x21);
+    uint8_t mask = sharingan_inb(PIC_MASTER_DATA);
     mask = mask & ~(1 << 1);
     geass_outb(PIC_MASTER_DATA, mask);
 
