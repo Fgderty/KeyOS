@@ -52,6 +52,6 @@ chmod +x build.sh
 * [x] Remap PIC and implement PS/2 keyboard driver
 * [x] Programmable Interval Timer (PIT, IRQ 0)
 * [x] Static character & string parsing library
-* [ ] Basic interactive shell
+* [x] Basic interactive shell
 * [ ] Memory management (Paging & W^X protection)
 * [ ] Simple filesystem
