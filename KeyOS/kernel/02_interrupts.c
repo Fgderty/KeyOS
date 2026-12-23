@@ -8,58 +8,107 @@
 #include "../drivers/video/vga.h"
 #include "../user/shell/shell.h"
 
-static void (*const isr_int_no[16])() = {
-	[0] = pit_handler, [1] = keyboard_handler, [12] = mouse_handler
+#define EXCEPTIONS_COUNT    32
+#define IRQ_COUNT           16
+
+#define IRQ0_PIT            0
+#define IRQ1_KEYBOARD       1
+#define IRQ12_MOUSE         12
+
+volatile uint8_t panic_mode = 0;
+
+static void (*const isr_int_no[IRQ_COUNT])(void) __attribute__((aligned(32))) = {
+    [IRQ0_PIT]      = pit_handler,
+    [IRQ1_KEYBOARD] = keyboard_handler,
+    [IRQ12_MOUSE]   = mouse_handler
 };
 
-
-static const char * const exceptions_msg[EXCEPTIONS_COUNT] = {
-	" - Divide Error", " - Debug Exception", " - NMI Interrupts", " - Breakpoint", " - Overflow", " - Bound Range Exceeded", " - Invalid Opcode", " - Device Not Available",
-	" - Double Fault", " - Coprocessor Segment Overrun", " - Invalid TSS", " - Segment Not Present", " - Stack-Segment Fault", " - General Protection", " - Page Fault",
-	" - Reserved", " - x87 FPU Floating-Point Error", " - Alignment Check", " - Machine Check", " - SIMD Floating-Point Exception", " - Virtualization Exception", " - Control Protection Exception",
-	" - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved", " - Reserved",
+static const char *const exceptions_msg[EXCEPTIONS_COUNT] __attribute__((aligned(32))) = {
+    " - Divide Error",
+    " - Debug Exception",
+    " - NMI Interrupts",
+    " - Breakpoint",
+    " - Overflow",
+    " - Bound Range Exceeded",
+    " - Invalid Opcode",
+    " - Device Not Available",
+    " - Double Fault",
+    " - Coprocessor Segment Overrun",
+    " - Invalid TSS",
+    " - Segment Not Present",
+    " - Stack-Segment Fault",
+    " - General Protection",
+    " - Page Fault",
+    " - Reserved",
+    " - x87 FPU Floating-Point Error",
+    " - Alignment Check",
+    " - Machine Check",
+    " - SIMD Floating-Point Exception",
+    " - Virtualization Exception",
+    " - Control Protection Exception",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved",
+    " - Reserved"
 };
 
-void isr_handler(struct registers *regs){
-	uint32_t int_no = regs -> int_no;
+static void __attribute__((cold, noreturn, regparm(3)))
+isr_handle_exception(uint32_t int_no) {
+    static const char hex_digits[] = "0123456789ABCDEF";
 
-	if(int_no < 32) isr_handle_exception(int_no);
+    if (__builtin_expect(panic_mode != 0, 0)) {
+        for (;;) {
+            __asm__ volatile ("cli; hlt");
+        }
+    }
+    panic_mode = 1;
 
-	if(int_no >= 32 && int_no <= 47){
-		uint32_t irq = int_no - IRQ_BASE;
-		if(isr_int_no[irq] != 0) isr_int_no[irq]();
-		
-		if(int_no >= 40){
-			geass_outb(PIC_SLAVE_COMMAND, EOI);
-		}
+    vga_print_at("INT: ", 0, 0, VGA_ATTR_PANIC);
 
-		geass_outb(PIC_MASTER_COMMAND, EOI);
-		return;
-	}
+    char hex_str[3];
+    hex_str[0] = hex_digits[(int_no >> 4) & 0x0F];
+    hex_str[1] = hex_digits[int_no & 0x0F];
+    hex_str[2] = '\0';
+    vga_print_at(hex_str, 0, 5, VGA_ATTR_PANIC);
+
+    if (__builtin_expect(int_no < EXCEPTIONS_COUNT, 1)) {
+        vga_print_at(exceptions_msg[int_no], 0, 7, VGA_ATTR_PANIC);
+    }
+
+    cursor_pos = SCREEN_COLS * (SCREEN_ROWS - 1);
+    init_shell();
+    shell_active = 1;
+    __asm__ volatile ("sti");
+
+    for (;;) {
+        __asm__ volatile ("hlt");
+    }
 }
 
-void isr_handle_exception(uint32_t int_no){
-	vga_print_at("INT: ", 0, 0, 0x4F);
+void __attribute__((hot))
+isr_handler(struct registers *regs) {
+    uint32_t int_no = regs->int_no;
 
-		for (int i = 0; i < 2; ++i){
-			uint8_t digit = (int_no >> (4 * (1 - i))) & 0x0F;
+    if (__builtin_expect(int_no < EXCEPTIONS_COUNT, 0)) {
+        isr_handle_exception(int_no);
+    }
 
-			char c;
-			if(digit < 10) c = '0' + digit;
-			else c = 'A' + (digit - 10);
-			
-			char str[2];
-			str[0] = c;
-			str[1] = '\0';
+    if (__builtin_expect(int_no >= IRQ_BASE && int_no <= IRQ_END, 1)) {
+        uint32_t irq = int_no - IRQ_BASE;
+        if (isr_int_no[irq] != 0) {
+            isr_int_no[irq]();
+        }
 
-			vga_print_at(str, 0, 5 + i, 0x4F);
-		}
-	vga_print_at(exceptions_msg[int_no], 0, 7, 0x4F);
+        if (int_no >= IRQ_MIDDLE) {
+            geass_outb(PIC_SLAVE_COMMAND, PIC_EOI);
+        }
 
-	cursor_pos = 80 * 24;
-	panic_mode = 1;
-	init_shell();
-	asm volatile ("sti");
-
-    while(1){ asm volatile ("hlt"); }
+        geass_outb(PIC_MASTER_COMMAND, PIC_EOI);
+    }
 }

@@ -4,13 +4,13 @@ global strcmp_d4c
 
 section .text
 
+align 16
 strcmp_d4c:
     mov edx, [esp + 0x04]
     mov ecx, [esp + 0x08]
-
-.loop:
     xor eax, eax
 
+.loop:
     mov al, byte [edx]
     cmp byte [ecx], al
     jne .not_equal
@@ -20,7 +20,6 @@ strcmp_d4c:
 
     inc ecx
     inc edx
-
     jmp .loop
 
 .return:
@@ -28,4 +27,4 @@ strcmp_d4c:
 
 .not_equal:
     mov al, 0x01
-    jmp .return
+    ret

@@ -3,12 +3,12 @@
 
 #include <stdint.h>
 
-#define PS2_DATA_PORT       0x60
-#define PS2_STATUS_PORT     0x64
-#define PS2_COMMAND_PORT    0x64
+#define PS2_DATA_PORT               0x60
+#define PS2_STATUS_PORT             0x64
+#define PS2_COMMAND_PORT            0x64
 
-#define PS2_STATUS_OBF  (1 << 0)
-#define PS2_STATUS_IBF  (1 << 1)
+#define PS2_STATUS_OBF              (1 << 0)
+#define PS2_STATUS_IBF              (1 << 1)
 
 #define PS2_CMD_READ_CFG            0x20
 #define PS2_CMD_WRITE_CFG           0x60
